@@ -1,7 +1,5 @@
 
-# SuperMarket Wiki
-
-### index
+# SuperMarket Wiki INDEX
 
 > #### [1. 주간 작업 기록](https://github.com/f-lab-edu/super-market/wiki/%5BPlan%5D-%EC%A3%BC%EA%B0%84-%EC%9E%91%EC%97%85-%EA%B8%B0%EB%A1%9D) 
 ```
