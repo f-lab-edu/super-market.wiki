@@ -28,7 +28,7 @@
 🚒 2. 이번에 받은 프로젝트 피드백 개선 여부
 ```
 
-> a. 멤버 객체에 대해 toString()등을 이용해 내부 값을 확인할 수 있는지 검토 [[해결]](https://github.com/f-lab-edu/super-market/pull/15)
+> [a. 멤버 객체에 대해 toString()등을 이용해 내부 값을 확인할 수 있는지 검토](https://github.com/f-lab-edu/super-market/pull/15)
 > 
 > b. PK를 자동 증가하는 정수형으로 두고 id나 이메일에 대해 논 클러스터리드 인덱싱 거는 방향으로 개선, 성능 비교
 > 
@@ -58,11 +58,11 @@
 [주간 작업 기록 페이지 작성](https://github.com/f-lab-edu/super-market/wiki/%5BPlan%5D-%EC%A3%BC%EA%B0%84-%EC%9E%91%EC%97%85-%EA%B8%B0%EB%A1%9D), 
 [실수로 잘못 기입된 패키지 임포트 경로 수정 및 회원가입에 대한 통합 테스트 작성](https://github.com/f-lab-edu/super-market/pull/13)
 
-> 2024-03-16(토): [토픽 a.OpenAPI spec과 사용 이유 학습]()
+> 2024-03-16(토): [토픽 a. OpenAPI spec과 사용 이유 학습]()
 >
 
 
-> 2024-03-17(일): 
+> 2024-03-17(일): [a. 멤버 객체에 대해 toString()등을 이용해 내부 값을 확인할 수 있는지 검토](https://github.com/f-lab-edu/super-market/pull/15)
 >
 
 
