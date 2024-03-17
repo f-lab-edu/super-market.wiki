@@ -63,7 +63,7 @@
 
 
 > 2024-03-17(일): 
-> - [a. 멤버 객체에 대해 toString()등을 이용해 내부 값을 확인할 수 있는지 검토](https://github.com/f-lab-edu/super-market/pull/15)
+> - [피드백 a. 멤버 객체에 대해 toString()등을 이용해 내부 값을 확인할 수 있는지 검토](https://github.com/f-lab-edu/super-market/pull/15)
 
 
 > 2024-03-18(월): 
