@@ -48,11 +48,11 @@
 ```
 > a. ~OpenAPI spec과 사용 이유()~
 > 
-> b. Rest API 설계 원칙과 네이밍 컨벤션
+> b. Rest API 설계 원칙과 네이밍 컨벤션: `미비, 다음주로 이관`
 > 
-> c. MSA(마이크로 서비스 아키텍처)에 대해 설명하시오
+> c. MSA(마이크로 서비스 아키텍처)에 대해 설명하시오: `미비, 다음주로 이관`
 > 
-> d. Docker/Containerization에 대해 설명하시오
+> d. Docker/Containerization에 대해 설명하시오: `미비, 다음주로 이관`
 
 ```
 👷 4. 작업 로그
