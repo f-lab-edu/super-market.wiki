@@ -10,7 +10,6 @@
 ````
 가장먼저 주문 서비스를 개발을 위해 필요한 로직을 간략하게 정리했다.
 ````
-<br>
 
 ### b. 분석 과정 (1): 패키지 구조 설정
 > 기존까지 사용하던 전통적인 `controller-service-repository`의 계층 구조의 한계점과 `controller-application-domain`구조를 사용했을 때의 장점에 대해서 고민해보자.
