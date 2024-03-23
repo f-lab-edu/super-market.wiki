@@ -12,13 +12,91 @@
 ````
 <br>
 
+### b. 분석 과정 (1): 패키지 구조 설정
+> 기존까지 사용하던 전통적인 `controller-service-repository`의 계층 구조의 한계점과 `controller-application-domain`구조를 사용했을 때의 장점에 대해서 고민해보자.
 
-### b. 분석 과정 (1): 상품 재고 감소
+#### Q1. 전통적인 3계층(`controller-service-repository\`)을 사용했을 때 불편함은 무엇이었는가?
+##### - 엔터티 객체에 대한 수정 작업이 서비스 클래스에 있는 관련 메서드를 통해 진행됐다. 이 경우 아래 2가지 문제에 대한 우려가 늘 있었다.
+
+```java
+# 1. 엔터티 객체가 스스로의 상태만 다루는 경우: 빈약한 객체
+
+import jakarta.persistence.Entity;
+
+@Entity
+@Setter             // Problem 1.  
+class product { 
+    @Id
+    public id;      // Problem 1. 
+    public price;   // Problem 2.
+    public stock;
+    ..
+}
+
+@Service
+class productService(){
+    public decreaseProduct(){
+        Product product = ..;
+        product.setStock(product.getStock()-1); // Problem 1.
+    }
+    
+    public credLonsEvent..() {                  // Problem 2.
+        Product product = ..;
+        // Logic. 이벤트 정책 1 확인
+        // Logic. 이벤트 정책 2 확인
+        // Logic. 이벤트 정책 3 확인
+        // Logic. 이벤트 정책 4 확인
+        product.setPrice *= 0.32;
+        // Logic. 이벤트 정책 5 확인
+        // Logic. 그 외 복잡한 정책 ..
+        ..
+    }
+    
+    public firstVisitorEvent..() {                  // Problem 2.
+        Product product = ..;
+        // Logic. 이벤트 정책 1 확인
+        // Logic. 이벤트 정책 2 확인
+        // Logic. 이벤트 정책 3 확인
+        // Logic. 이벤트 정책 4 확인
+        if ("진짜로 계속 유지할 거 같은 고객이면")
+            product.setPrice *= 0.6;
+        else
+            product.setPrice *= 1.8;
+        // Logic. 이벤트 정책 5 확인
+        // Logic. 그 외 복잡한 정책 ..
+    }
+    
+    public insuranceLonsEvent..() {                  // Problem 2.
+        Product product = ..;
+        product.setPrice *= 0.6;
+        ..
+    }
+}
+
+
+Problem 1. 해당 엔티티를 이용하는 서비스 클래스에서 수정 작업을 수행이 필요한 경우 setter, public 선언등이 필요 (캡슐화 위배)
+Problem 2. 실제 엔터티 값에 대한 변경이 어떤식으로 이루어지고 있는지 정책 파악이 어려워진다. (지긋지긋)
+```
+
+#### A1. 도메인 패키지 분리 후 각 도메인의 핵심 로직을 해당 엔터티 객체가 스스로 수행토록(풍부한 도메인 모델)
+##### - 기존에 상태에 대한 정보만 표현하던 엔터티 객체(빈약한 도메인 모델)가 스스로 핵심 비즈니스 로직을 처리토록
+
+#### Q2. 서비스가 복잡하지도 않은데 굳이 도메인을 분리할 필요가 있는가?
+##### - 도메인 안에 비즈니스 로직을 넣는 작업이 크게 작업 공수를 늘린다고 생각하지 않는다. 반면 도메인이라는 개념 도입시 향후 테스트 코드를 작성등의 부수이익이 있을것으로 예상돼 `도메인 분리를 통해 얻는 복잡성`보다 `유지보수성 증가`와 `테스트 코드 작성 및 관리 용이`의 이점이 더 크다고 생각해 적용키로 햇다.
+
+
+> 결론: DDD 구조를 적용할 생각은 아니지만 `유지보수성 증가`와 `테스트 코드 작성 및 관리 용이`의 이점을 얻기 위해 `풍부한 도메인 모델`이라는 개념을 적용해보기로 했다. 이를 위해 패키지 구조는 `controller - application - domain`의 구조를 가져가기로 했다.
+
+<br>
+
+
+
+### b. 분석 과정 (2): 상품 재고 감소
 > (1) 필요한 API 분석, (2) 분산 처리 환경에서의 동시성 문제 검토, (3) 주문 서비스에서 문제 발생시 상품 서비스에서 제공해야 하는 보상 트랜잭션 고민
 
 <img src="https://github.com/f-lab-edu/super-market/assets/68278903/00755d8c-8dc1-4fe2-877b-32ca9444aa9e" width="200" height="300">
 
-#### Q1. 상품 재고 감소를 위해 필요한 API는 어떤게 있을까? 
+#### Q1. 상품 재고 감소를 위해 필요한 API는 어떤게 있을까?
 ##### - 상품은 `고객에 의해 조회`될 수 있고 `주문 서비스에서 상품 재고 감소 요청`을 보내기 위한 API가 필요할 것이다.
 
 <br>
@@ -45,10 +123,7 @@ task4. [task2] 과정에서 레예스 글러브(빨강)는 재고가 1로 조회
 # 고민2. 
 ```
 
-
 ```
-다른 방법
-
 1. 재시도
   - 재고 줄이는 것, 결재, (주문서 작성은 어느 시점까지 갔을 때 롤백 해야 하느냐에 따라 다름) -> 결제가 됬다가 취소되는 경우는 UX에 악영향, 이런 부분 고민
     > 재시도 5번 했는데, 데이터베이스에 계속 문제, 3번 정도 테스트 하고 안되면 `#에러 로그`를 남기는 걸로, 로그로 모니터링
@@ -61,4 +136,7 @@ task4. [task2] 과정에서 레예스 글러브(빨강)는 재고가 1로 조회
 ```
 
 </details>
+
+
+
 
