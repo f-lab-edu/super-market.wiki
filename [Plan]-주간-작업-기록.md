@@ -63,8 +63,8 @@
 > - [실수로 잘못 기입된 패키지 임포트 경로 수정 및 회원가입에 대한 통합 테스트 작성](https://github.com/f-lab-edu/super-market/pull/13)
 
 > 2024-03-16(토): 
-> - [토픽 a. OpenAPI spec과 사용 이유 학습]()
-> - [토픽 b. Rest API 설계 원칙과 네이밍 컨벤션]()
+> - 토픽 a. OpenAPI spec과 사용 이유 학습
+> - 토픽 b. Rest API 설계 원칙과 네이밍 컨벤션 학습
 
 
 > 2024-03-17(일): 
