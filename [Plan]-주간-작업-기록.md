@@ -204,13 +204,13 @@
 ```
 
 > 2024-03-31(일): 
-> - 작업 1. [Mapper 적용 이슈에 대한 PR](https://github.com/f-lab-edu/super-market/pull/29)
+> - 작업 1. [[#27]](https://github.com/f-lab-edu/super-market/pull/29) Mapper 적용 이슈에 대한 PR
 ```
 캡슐화를 위한 엔터티에서의 DTO 객체 생성시 문제점을 고민해본 결과 Mapper를 적용
 ```
 > 2024-04-01(월): 
-> - 작업 1. [상품 재고 감소 기능 제공을 위한 API 개발](https://github.com/f-lab-edu/super-market/pull/30)
-> - 작업 2. [로컬 환경에서 API TEST를 돕기 위한 sql 스크립트 초기화 설정 적용 및 로깅 설정](https://github.com/f-lab-edu/super-market/pull/32)
+> - 작업 1. [[#28]](https://github.com/f-lab-edu/super-market/pull/30) 상품 재고 감소 기능 제공을 위한 API 개발
+> - 작업 2. [[#31]](https://github.com/f-lab-edu/super-market/pull/32) 로컬 환경에서 API TEST를 돕기 위한 sql 스크립트 초기화 설정 적용 및 로깅 설정
 ```
 상품 재고 감소 기능 제공을 위한 API 개발과 이에 대한 API 테스트를 보다 간편하게 진행하기 위한 더미 데이터 삽입에 대한 설정 적용
 ```
