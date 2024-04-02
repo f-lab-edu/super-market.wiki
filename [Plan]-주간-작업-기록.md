@@ -201,7 +201,6 @@
 
 > 2024-03-31(일): 
 > - 작업 1. [Mapper 적용 이슈에 대한 PR](https://github.com/f-lab-edu/super-market/pull/29)
-> - 
 ```
 작업 내용 정리
 ```
